@@ -5,7 +5,7 @@
 \alias{departments}
 \title{Departments of Peru (Census 2025)}
 \format{
-A tibble with 25 rows and 13 variables:
+A tibble with 25 rows and 17 variables:
 \describe{
 \item{inei}{UBIGEO (INEI, Census 2025), 6-character string}
 \item{department}{Name of the department}
@@ -19,11 +19,14 @@ Congreso 2025. \code{NA} when only the year is known.}
 \item{note}{Warnings about the data (possible errors in the source)}
 \item{census_1981,census_1993,census_2007,census_2017,census_2025}{1 if the unit
 existed at the census date, 0 if it was created afterwards. See Details.}
+\item{capital}{Name of the department capital (populated place), INEI 2023}
+\item{capital_ccpp}{INEI code of the capital's populated place (\emph{centro poblado}), 10-character string}
+\item{capital_lon,capital_lat}{Longitude and latitude of the capital, WGS 84 (EPSG:4326), decimal degrees}
 }
 }
 \source{
 INEI, list of UBIGEO codes of the 2025 Census; INEI (1997), see
-\link{inei1997_departments}.
+\link{inei1997_departments}; INEI (2023), \emph{Cartografía digital}, via GEOPERÚ (capitals).
 }
 \usage{
 departments
@@ -44,5 +47,10 @@ INEI (2022). Presence refers to the unit as identified in 2025: units that were
 split, merged or moved between departments keep their 2025 identity, and
 units abolished before 2025 are not included. See
 \code{vignette("construction", package = "historicubigeo")}.
+
+\strong{Capitals.} \code{capital} and its coordinates come from INEI's 2023 digital
+cartography (layers of capitals of department, province and district),
+downloaded from GEOPERÚ. They are the capital in 2023, not at each census
+date. Units created after 2023 have \code{NA}.
 }
 \keyword{datasets}

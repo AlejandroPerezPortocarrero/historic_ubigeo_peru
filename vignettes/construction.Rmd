@@ -33,6 +33,7 @@ The datasets are built by `data-raw/make_datasets.R`, which runs the scripts in 
 | Congreso 2025 | Congreso de la República, *Leyes de creación de distritos* | Alto Trujillo (2022) and Santa Rosa de Loreto (2025) | `post2019/districts_created_2020_2025.csv` |
 | GEOSDOT | PCM–SDOT, *Sistema de consultas de información de naturaleza demarcatoria* (GEOSDOT) | Instrument of creation, and later modifications, of 2,091 departments, provinces and districts; fills the units no other source covers | `geosdot/geosdot_normas.tsv` |
 | Census data | INEI, census microdata 1981 (sample), 1993, 2007, 2017; REDATAM 2025 | Population by sex and area of every district in each census; census codes and crosswalk to 2025 | `census_population/` |
+| INEI 2023 (capitals) | INEI, *Cartografía digital* 2023, capitals of department, province and district, via GEOPERÚ | Name, populated-place code and coordinates of each capital | `capitals_2023/` |
 
 ## INEI (1997): Compendio Estadístico 1996-97
 
@@ -297,6 +298,14 @@ sapply(c(1981, 1993, 2007, 2017), function(y)
 
 Use the strict units for panels where exact comparability matters. Boundary changes that did not create a district (transfers of territory between existing districts) are not captured by either.
 
+# Step 5: capitals
+
+The capitals come from three point layers of INEI's 2023 digital cartography ("Capital de departamento", "Capital de provincia", "Capital de distrito"), downloaded from GEOPERÚ, the national geospatial data platform of the Presidencia del Consejo de Ministros, on 28/11/2026. GEOPERÚ's terms of use (`data-raw/capitals_2023/geoperu_terms.pdf`) allow reuse when INEI, as the provider, and GEOPERÚ are cited. The layers are in WGS 84 (EPSG:4326); each point is the capital's populated place (*centro poblado*), and `capital_ccpp` is its INEI code.
+
+The layers are joined to the units by UBIGEO: district code for districts, province code for provinces and department code for departments. The build checks that every capital in the layers matches a unit in the 2025 frame, and that each provincial and departmental capital is also the capital of a district, at the same point. All 25 departments, 196 provinces and 1,891 of the 1,892 districts get a capital; the names of the districts in the layer agree with those of the 2025 frame. The exception is Santa Rosa de Loreto (`160405`), created in 2025, after the cartography; it has `NA`.
+
+The capitals are those of 2023. A law can move a capital, so the capital at an earlier census date may differ.
+
 # Pending
 
 1. Code the territorial origins of the districts created after 2021 (Sangani, Alto Trujillo, Santa Rosa de Loreto) from their laws.
@@ -317,6 +326,8 @@ Instituto Nacional de Estadística e Informática (1999). *Perú: Directorio Nac
 Instituto Nacional de Estadística e Informática (2020). *Perú: Proyecciones de Población por Departamento, Provincia y Distrito, 2018 - 2020*. Boletín Especial Nº 26. Lima: INEI. <https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1715/libro.pdf>
 
 Instituto Nacional de Estadística e Informática (2022). *Perú: Proyecciones de Población Total según Departamento, Provincia y Distrito, 2018 – 2022*. Boletín Especial Nº 27. Lima: INEI. <https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1860/libro.pdf>
+
+Instituto Nacional de Estadística e Informática (2023). *Cartografía digital*: capitales de departamento, provincia y distrito. Downloaded from GEOPERÚ, Plataforma Nacional de Datos Georreferenciados, Presidencia del Consejo de Ministros, Secretaría de Gobierno y Transformación Digital, on 28/11/2026. <https://visor.geoperu.gob.pe/>
 
 Instituto Nacional de Estadística e Informática (2025). *Censos Nacionales 2025: listado de ubigeos*. Lima: INEI.
 

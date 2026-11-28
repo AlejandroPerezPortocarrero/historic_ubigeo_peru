@@ -2,9 +2,9 @@ cff-version: 1.2.0
 message: "If you use this dataset, please cite it as below."
 type: dataset
 title: "historic_ubigeo_peru (R package historicubigeo): Peruvian Territorial Units in the 1981-2025 Population Censuses"
-version: 1.0.0
+version: 1.1.0
 doi: "10.5281/zenodo.24353044"
-date-released: 2026-11-18
+date-released: 2026-11-28
 license: MIT
 authors:
   - family-names: "Pérez Portocarrero"
@@ -86,3 +86,11 @@ references:
       - name: "Instituto Nacional de Estadística e Informática"
     year: 2026
     url: "https://redatamcpv2025.inei.gob.pe/"
+  - type: data
+    title: "Cartografía digital: capitales de departamento, provincia y distrito"
+    authors:
+      - name: "Instituto Nacional de Estadística e Informática"
+    year: 2023
+    notes: "Downloaded from GEOPERÚ (Presidencia del Consejo de Ministros, Secretaría de Gobierno y Transformación Digital)"
+    date-accessed: "2026-11-28"
+    url: "https://visor.geoperu.gob.pe/"

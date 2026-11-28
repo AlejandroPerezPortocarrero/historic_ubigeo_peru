@@ -1,3 +1,17 @@
+# historicubigeo 1.1.0
+
+## New data
+
+* `departments`, `provinces`, `districts`: four new columns with the capital
+  of each unit, from INEI's 2023 digital cartography (via GEOPERÚ):
+  `capital` (name of the populated place), `capital_ccpp` (its INEI code),
+  `capital_lon` and `capital_lat` (WGS 84). Every unit has a capital except
+  Santa Rosa de Loreto (`160405`), created in 2025.
+
+## Unchanged
+
+* All other columns and datasets are identical to version 1.0.0.
+
 # historicubigeo 1.0.0
 
 First stable release (18/11/2026).

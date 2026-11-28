@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24353044.svg)](https://doi.org/10.5281/zenodo.24353044)
 
-Departments, provinces and districts of Peru across the 1981, 1993, 2007, 2017 and 2025 population censuses: their UBIGEO code in each census and in 2025, their date and legal instrument of creation, their population by sex and area (urban/rural) in each census, and a crosswalk to compare censuses on the same boundaries.
+Departments, provinces and districts of Peru across the 1981, 1993, 2007, 2017 and 2025 population censuses: their UBIGEO code in each census and in 2025, their date and legal instrument of creation, their population by sex and area (urban/rural) in each census, a crosswalk to compare censuses on the same boundaries, and the name and coordinates of their capital.
 
 ![Districts of Peru in each population census](man/figures/districts_by_census.png)
 
@@ -28,6 +28,7 @@ The package uses the units of the **2025 Census** as its reference frame and the
 - **Presence in each census**: whether the unit existed at the date of the 1981, 1993, 2007, 2017 and 2025 censuses, inferred from the creation dates. This coding reproduces exactly INEI's national counts of provinces and districts for every census, and its department counts at 31/12/2021.
 - **The district in each census's own data**: whether each census's data have a record for the district (`enumerated_YYYY`), with the census's own code (`code_YYYY`), from the census microdata (1981–2017) and REDATAM tables (2025).
 - **Population in each census**: total, male, female, urban and rural population of every district, province and department (`census_population`, `census_population_totals`), and a crosswalk that links each census district to the 2025 districts and gives harmonised units to compare censuses on the same boundaries (`ubigeo_crosswalk`).
+- **Capital**: name, populated-place code and coordinates (WGS 84) of the capital of every department, province and district, from INEI's 2023 digital cartography.
 
 The construction steps and sources are documented in the vignette `vignette("construction", package = "historicubigeo")`.
 
@@ -38,6 +39,7 @@ The construction steps and sources are documented in the vignette `vignette("con
 - **Census presence:** reproduces INEI's national counts of provinces and districts for every census, and its department counts at 31/12/2021.
 - **Population and crosswalk:** 1993, 2007, 2017 and 2025 are complete. 1981 is a weighted sample and leaves out Apurímac, Loreto and San Martín.
 - **Parents of new districts:** 191 of 195 come from the creation laws. Four are inferred: three districts created after 2021, and La Peca, an identity case.
+- **Capitals:** every unit except Santa Rosa de Loreto (created in 2025, after INEI's 2023 cartography). They are the capitals in 2023, not at each census date.
 
 ## Data structure
 
@@ -54,6 +56,9 @@ The construction steps and sources are documented in the vignette `vignette("con
 | creation_source | Source(s) of the creation data (`INEI 1997`, `INEI 1999`, `INEI 2020`, `INEI 2022`, `JNE 2021`, `Congreso 2025`, `GEOSDOT`) |
 | note | Warnings about the data |
 | census_1981 … census_2025 | 1 if the unit existed at the census date, 0 if it was created afterwards |
+| capital | Name of the capital (populated place), INEI 2023 |
+| capital_ccpp | INEI code of the capital's populated place (*centro poblado*) |
+| capital_lon, capital_lat | Coordinates of the capital, WGS 84 (EPSG:4326) |
 
 The department count (25) includes the Constitutional Province of Callao (`070000`). Lima (`150000`) includes both Metropolitan Lima (province `150100`) and the provinces of Lima.
 
@@ -64,7 +69,7 @@ The department count (25) includes the Constitutional Province of Callao (`07000
 | inei | UBIGEO (INEI, 2025 Census) |
 | department | Name of the department |
 | province | Name of the province |
-| created_date … census_2025 | As for departments |
+| created_date … capital_lat | As for departments |
 
 ### For Districts (`districts`)
 
@@ -74,7 +79,7 @@ The department count (25) includes the Constitutional Province of Callao (`07000
 | department | Name of the department |
 | province | Name of the province |
 | district | Name of the district |
-| created_date … census_2025 | As for departments |
+| created_date … capital_lat | As for departments |
 | enumerated_1981 … enumerated_2025 | 1 if that census's data have a record linked to the district, 0 if not, `NA` where the census is not available (1981: Apurímac, Loreto, San Martín) |
 | code_1981 … code_2017 | UBIGEO code(s) used by that census for the district |
 
@@ -148,7 +153,7 @@ Census presence refers to the unit as identified in 2025. A district later split
 ## Rebuilding the data
 
 ```r
-# needs readxl, pdftools, stringi, tibble, usethis
+# needs readxl, pdftools, sf, stringi, tibble, usethis
 source("data-raw/make_datasets.R")
 devtools::document()
 ```
@@ -164,13 +169,14 @@ devtools::document()
 - **GEOSDOT**: Presidencia del Consejo de Ministros, Secretaría de Demarcación y Organización Territorial (2026). *Sistema de consultas de información de naturaleza demarcatoria (GEOSDOT)*, módulo Circunscripciones. Consulted on 08/11/2026. <https://geosdot.servicios.gob.pe/consultas/#/circunscripcion>
 - **JNE 2021**: Jurado Nacional de Elecciones (2021). *Resolución N.° 0913-2021-JNE*, 22 de noviembre de 2021. <https://portal.jne.gob.pe/portal_documentos/files/72803f45-044d-4c92-841b-6b2dbe8efc0a.pdf>
 - **Congreso 2025**: Congreso de la República (2025). *Leyes de creación de distritos*. Área de Estadística Parlamentaria. <https://www.congreso.gob.pe/Docs/DGP/GestionInformacionEstadistica/files/publicaciones-25/leyes-declarativas-creaci%C3%93n-distritos.pdf>
+- **INEI 2023 (capitals)**: Instituto Nacional de Estadística e Informática (2023). *Cartografía digital*: capitales de departamento, provincia y distrito. Downloaded from GEOPERÚ, Plataforma Nacional de Datos Georreferenciados, Presidencia del Consejo de Ministros, Secretaría de Gobierno y Transformación Digital, on 28/11/2026. <https://visor.geoperu.gob.pe/>
 
 ## Versions and citation
 
 Each release is a fixed version of the data; changes are listed in [`NEWS.md`](NEWS.md). Corrections (a creation date, a crosswalk link, updated population figures) go into a new release, so results can always be traced to the version used. To install a specific version:
 
 ```r
-devtools::install_github("AlejandroPerezPortocarrero/historic_ubigeo_peru@v1.0.0")
+devtools::install_github("AlejandroPerezPortocarrero/historic_ubigeo_peru@v1.1.0")
 packageVersion("historicubigeo")
 ```
 

@@ -1,7 +1,7 @@
 Package: historicubigeo
 Type: Package
 Title: Peruvian Territorial Units in the 1981-2025 Population Censuses
-Version: 1.0.0
+Version: 1.1.0
 Authors@R:
     person("Alejandro", "Pérez Portocarrero",
            email = "alejandroperezportocarrero@gmail.com",
@@ -11,7 +11,8 @@ Description: Datasets of the departments, provinces and districts of Peru,
     legal instrument of creation, their presence and code in the national
     population censuses of 1981, 1993, 2007, 2017 and 2025, their population
     by sex and area in each census, and a crosswalk of census codes to 2025
-    with harmonised units. Intended to help harmonise census data across years
+    with harmonised units, and the name and coordinates of the capital of
+    each unit. Intended to help harmonise census data across years
     and to account for the creation of new districts.
 License: MIT + file LICENSE
 Encoding: UTF-8

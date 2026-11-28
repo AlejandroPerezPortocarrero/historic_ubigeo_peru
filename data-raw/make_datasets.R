@@ -11,6 +11,7 @@ source("data-raw/06_inei1997_departments.R") # INEI (1997): creation of departme
 source("data-raw/07_inei1997_new_units.R")   # INEI (1997): provinces and districts created 1990-97
 source("data-raw/08_geosdot.R")              # PCM-SDOT (GEOSDOT): instruments of creation and modification
 source("data-raw/09_census_population.R")    # Census population 1981-2025 and crosswalk to 2025 codes
+source("data-raw/10_capitals_2023.R")        # INEI (2023) via GEOPERÚ: capitals and their coordinates
 
 census_cut <- as.Date(c("1981" = "1981-07-12", "1993" = "1993-07-11",
                         "2007" = "2007-10-21", "2017" = "2017-10-22"))
@@ -204,8 +205,18 @@ master$department <- dept_name[paste0(substr(master$inei, 1, 2), "0000")]
 master$province   <- ifelse(master$level == "department", NA,
                             dept_name[paste0(substr(master$inei, 1, 4), "00")])
 
+# Capitals (INEI 2023). Units created after 2023 have no capital in the source.
+cap_cols <- c("capital", "capital_ccpp", "capital_lon", "capital_lat")
+k <- match(master$inei, capitals_2023$inei)
+for (v in cap_cols) master[[v]] <- capitals_2023[[v]][k]
+no_cap <- master$inei[is.na(k)]
+message("Units without a 2023 capital: ", if (length(no_cap)) paste(no_cap, collapse = ", ") else "none")
+stopifnot(all(capitals_2023$inei %in% master$inei),
+          all(master$created_year[is.na(k)] > 2023, na.rm = FALSE))
+
 common <- c("created_date", "created_year", "legal_instrument", "independence_era",
             "creation_source", "note", paste0("census_", census_years))
+common <- c(common, cap_cols)
 
 departments <- master[master$level == "department", ]
 departments <- tibble::as_tibble(departments[, c("inei", "department", common)])
